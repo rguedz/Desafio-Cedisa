@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Identificação</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/layout.css')}}">
+</head>
+
+<body>
+    <div class="bloco1">
+        <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo da CEDISA">
+        <h1>Pesquisa de Clima Organizacional</h1>
+
+        <p>Informe sua matrícula para continuar.</p>
+
+        <form class="form_mat" method="POST">
+            <label>Matrícula:</label>
+            <input type="number" name="matricula" required>
+
+            <button type="submit">Continuar</button>
+            
+        </form>
+        {% if msg %}
+            <p class="mensagem">{{msg}}</p>
+        {% endif %}
+        
+        <p>
+            <a href="{{url_for('login_rh')}}">Acesso do RH</a>
+        </p>
+        
+    </div>
+</body>
+</html>

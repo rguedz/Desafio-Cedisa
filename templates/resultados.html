@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados da Pesquisa</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/layout.css')}}">
+</head>
+
+<body>
+    <div class="bloco1">
+        <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo da CEDISA">
+
+        <h1>RESULTADOS DA PESQUISA DE CLIMA ORGANIZACIONAL</h1>
+
+        <p>
+            <a href="{{url_for('sair_rh')}}">Sair do RH</a>
+        </p>
+        
+        {% if not setor_selecionado %}
+        <div class="bloco2"> 
+            <h2>Visão geral</h2>
+            <p>Total de respostas: {{total_respostas}}</p>
+
+            <h3>Tempo de empresa</h3>
+            {% for tempo, quant in resultados_q2 %}
+                <p>{{tempo}}: {{quant}} respostas</p>
+            {% endfor %}
+
+
+            <h3>Avaliação da liderança</h3>
+            <div class="avaliacao">
+                {% for nota, quant in resultados_q3 %}
+                <div class="nota">
+                    <span class="estrela">{{"★"*nota}}</span>
+                    <p>{{quant}}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h3>Clareza das informações</h3>
+            <div class="avaliacao">
+                {% for nota, quant in resultados_q4 %}
+                <div class="nota">
+                    <span class="estrela">{{"★"*nota}}</span>
+                    <p>{{quant}}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+
+            <h3>Avaliação da carga de trabalho</h3>
+            <div class="avaliacao">
+                {% for nota, quant in resultados_q5 %}
+                <div class="nota">
+                    <span class="estrela">{{"★"*nota}}</span>
+                    <p>{{quant}}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+
+            <h3>Avaliação do reconhecimento</h3>
+            <div class="avaliacao">
+                {% for nota, quant in resultados_q6 %}
+                <div class="nota">
+                    <span class="estrela">{{"★"*nota}}</span>
+                    <p>{{quant}}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+
+            <h3>Motivos para permanecer na empresa</h3>
+            {% for motivo, quant in resultados_q7 %}
+                <p>{{motivo}}: {{quant}} respostas</p>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+        
+
+        
+        {% if setor_selecionado %}
+            <div class="bloco2">
+                <h2>Reultados por setor: {{setor_selecionado}}</h2>
+                
+                <p>Total de respostas: {{total_respostas}}</p>
+                
+                <h3>Tempo de empresa</h3>
+                {% for tempo, quant in filtro_q2 %}
+                    <p>{{tempo}}: {{quant}} respostas</p>
+                {% endfor %}
+
+
+                <h3>Avaliação da liderança</h3>
+                <div class="avaliacao">
+                    {% for nota, quant in filtro_q3 %}
+                    <div class="nota">
+                        <span class="estrela">{{"★"*nota}}</span>
+                        <p>{{quant}}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+                <h3>Clareza das informações</h3>
+                <div class="avaliacao">
+                    {% for nota, quant in filtro_q4 %}
+                    <div class="nota">
+                        <span class="estrela">{{"★"*nota}}</span>
+                        <p>{{quant}}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+                <h3>Avaliação da carga de trabalho</h3>
+                <div class="avaliacao">
+                    {% for nota, quant in filtro_q5 %}
+                    <div class="nota">
+                        <span class="estrela">{{"★"*nota}}</span>
+                        <p>{{quant}}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+                <h3>Avaliação do reconhecimento</h3>
+                <div class="avaliacao">
+                    {% for nota, quant in filtro_q6 %}
+                    <div class="nota">
+                        <span class="estrela">{{"★"*nota}}</span>
+                        <p>{{quant}}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+                <h3>Motivos para permanecer na empresa</h3>
+                {% for motivo, quant in filtro_q7 %}
+                    <p>{{motivo}}: {{quant}} respostas</p>
+                {% endfor %}
+
+            </div>
+
+            <p>
+                <a href="{{url_for('resultados')}}">Voltar para visão geral</a>
+            </p>
+
+        {% endif %}
+
+        {% if not setor_selecionado %}
+            <div class="bloco2">
+                <h2>Comentários</h2>
+                {% for comentarios in resultados_q8 %}
+                    <p>{{comentarios[0]}}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h2>Filtrar resultados por setor</h2>
+        {% for setor in setores %}
+            <a href="{{url_for('resultados', setor=setor)}}">{{setor}}</a>
+        {% endfor %}
+        
+        </div>
+</body>
+</html>

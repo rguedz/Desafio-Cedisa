@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PESQUISA DE CLIMA ORGANIZACIONAL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+</head>
+
+
+<body>
+    <div class="bloco1">
+        <img src="{{ url_for('static', filename='img/logo.webp') }}" alt="Logo da CEDISA">
+
+        <h1>PESQUISA DE CLIMA ORGANIZACIONAL</h1>
+        <p>Bem-vindo à nossa pesquisa!</p>
+        <p>Sua participação é importante para melhorar nosso ambiente de trabalho.</p>
+    
+        <hr>
+        
+        <form method="POST">
+        {% for pergunta in perguntas %}
+            <div class="bloco_pergunta">
+                <h2>{{pergunta.texto}}</h2>
+                
+                {% if pergunta.tipo == "escolha" %}
+                    {% for opcao in pergunta.opcoes %}
+                        <div class="opcao_pergunta">
+                            <label>
+                                <input type="radio" name="{{pergunta.id}}" value="{{opcao}}" required>
+                                {{opcao}}
+                            </label>
+                        </div>
+                    {% endfor %}
+                
+                {% elif pergunta.tipo == "escala" %}
+                    
+                    {% for nota in range(pergunta.min, pergunta.max+1) %}
+                        <label>
+                            <input type="radio" name="{{pergunta.id}}" value="{{nota}}" required>
+                            {{nota}}
+                        </label>
+                    {% endfor %}
+                
+                {% elif pergunta.tipo == "texto" %}
+                    <textarea name="{{pergunta.id}}"></textarea>
+                
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit">Enviar</button>
+        
+        </form>
+    
+    </div>
+</body>
+</html>
