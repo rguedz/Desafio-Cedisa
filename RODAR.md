@@ -2,18 +2,18 @@
 
 ## O que é
 
-_Uma frase sobre o que você construiu._
+Sistema de pesquisa de clima organizacional desenvolvido em Python com Flask e SQLite. Os funcionários podem responder ao questionário de forma anônima, e o RH pode acessar os resultados por meio de uma área restrita.
 
 ## Como rodar (3 passos)
 
-1. _Instalar o que for preciso (ou "nada além de ...")._
-2. _Comando ou ação para iniciar._
-3. _Como usar (por exemplo: abrir tal endereço, rodar tal script)._
+1. Ter o Python instalado e instalar o Flask com o comando pip install flask.
+2. No terminal, dentro da pasta principal do projeto, executar python -m flask --app aplicativo run --debug.
+3. Abrir o navegador e acessar http://127.0.0.1:5000/.
 
 ## O que esperar ver
 
-_O resultado esperado depois dos 3 passos._
+Ao acessar o endereço, será exibida a tela de verificação da matrícula do funcionário. Após a validação, o funcionário poderá responder à pesquisa. O RH poderá acessar a área de resultados pela tela de login.
 
 ## Onde está o arquivo de dados a ser inspecionado
 
-_Caminho do `.csv`, do `.db`, do dump ou do export que podemos abrir para conferir o que ficou guardado._
+O banco de dados utilizado pelo sistema está em desafio-cds-2026-main/empresa.db.
