@@ -24,4 +24,4 @@ Por fim, também seria interessante melhorar a segurança do sistema, principalm
 
 Usei a IA para me ajudar durante o desenvolvimento do projeto, principalmente para tirar dúvidas sobre o código, entender algumas partes que eu ainda não conhecia e resolver erros que foram aparecendo.
 
-Também usei a IA para me ajudar a coloca algumas ideias de melhorias nas telas e para a organização do sistema. Como ainda estou aprendendo, ela foi uma forma de me ajudar a entender o que estava fazendo.
+Também usei a IA para me ajudar a colocar algumas ideias de melhorias nas telas e para a organização do sistema. Como ainda estou aprendendo, ela foi uma forma de me ajudar a entender o que estava fazendo.
