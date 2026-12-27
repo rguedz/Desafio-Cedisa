@@ -6,8 +6,8 @@ Sistema de pesquisa de clima organizacional desenvolvido em Python com Flask e S
 
 ## Como rodar (3 passos)
 
-1. Ter o Python instalado e instalar o Flask com o comando pip install flask.
-2. No terminal, dentro da pasta principal do projeto, executar python -m flask --app aplicativo run --debug.
+1. Ter o Python instalado e instalar o Flask com o comando "pip install flask".
+2. No terminal, dentro da pasta principal do projeto, executar "python -m flask --app aplicativo run --debug".
 3. Abrir o navegador e acessar http://127.0.0.1:5000/.
 
 ## O que esperar ver
