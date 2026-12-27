@@ -2,7 +2,7 @@
 
 ## Como resolvi e por quê
 
-Escolhi desenvolver o sistema utilizando Python com Flask, pois já tinha mais familiaridade com a linguagem, o que facilitou o desenvolvimento, além disso, o Flask é um framework simples, que permite criar aplicações web.
+Escolhi desenvolver o sistema utilizando Python com Flask pelo VScode, pois já tinha mais familiaridade com a linguagem, o que facilitou o desenvolvimento, além disso, o Flask é um framework simples, que permite criar aplicações web.
 
 Para armazenar e consultar os dados, utilizei o SQLite, que permite trabalhar com banco de dados sem precisar instalar um servidor separado. Optei por usar o arquivo .db disponibilizado em vez do arquivo CSV, pois trabalhar com SQL facilitou a consulta e a manipulação das informações dos funcionários.
 
